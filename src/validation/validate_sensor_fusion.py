@@ -1,14 +1,4 @@
 #!/usr/bin/env python3
-"""Quantitative, non-destructive validation of the Bosch-FLIR fusion pipeline.
-
-The script distinguishes internal consistency from absolute accuracy. It uses:
-1. held-out reprojection of the manually selected homography correspondences;
-2. frame-level Bosch-FLIR agreement on accepted, matched trajectories;
-3. temporal coverage/complementarity of the two sensors and fused output;
-4. kinematic smoothness of raw and fused trajectories; and
-5. descriptive counts from the final matching reports.
-
-"""
 
 from __future__ import annotations
 
