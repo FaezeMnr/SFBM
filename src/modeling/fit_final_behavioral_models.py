@@ -1,29 +1,5 @@
 #!/usr/bin/env python3
-"""Four-model workflow with one shared vehicle-mean-speed scale anchor.
 
-Models
-------
-1. Site 1 only: four joint yield x crosswalk alternatives.
-2. Site 2 only: binary yield; pedestrian speed and pedestrian group removed.
-3m. Joint identified model: vehicle mean speed is the sole shared coefficient;
-    all other eligible effects are estimated separately by site.
-4. Final joint model: the sole shared coefficient is vehicle mean speed and all
-   other variables follow the user-specified site-only allocation.
-
-Scale convention
-----------------
-mu_S1 = 1 is fixed. mu_S2 = exp(LOG_MU_S2) is estimated. The shared structural
-coefficient B_VEH_MEAN_SPEED identifies mu_S2. All Site 2 covariate terms are
-multiplied by mu_S2; alternative-specific constants are not scaled.
-
-Anchor exception
-----------------
-The user requested vehicle mean speed only at Site 2 in the final allocation.
-That is incompatible with using it to identify a relative scale. As the sole
-anchor exception, the structural mean-speed coefficient is shared across sites;
-all other variables follow the requested site-only allocation. Its effective
-Site 2 coefficient is mu_S2 * B_VEH_MEAN_SPEED.
-"""
 
 from __future__ import annotations
 
