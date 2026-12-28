@@ -20,8 +20,6 @@
 - The BEV resolution is 0.075 meters per pixel.
 - Camera matching thresholds and ROIs are site-specific and remain explicit in
   the scripts for auditability.
-- Sensor agreement is an internal-consistency check, not independent ground
-  truth. See `outputs/fusion_validation/VALIDATION_REPORT.md`.
 - Site 1 has a four-alternative yield × crosswalk-use model; Site 2 has a
   two-alternative yielding model because crosswalk use is constant there.
 - The final joint workflow uses standardized vehicle mean speed as the single
