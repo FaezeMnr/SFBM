@@ -1,2 +1,0 @@
-site,random_coefficient,N,draws,fixed_log_likelihood,random_log_likelihood,likelihood_ratio,boundary_adjusted_LR_p,fixed_AIC,random_AIC,fixed_converged,random_converged
-2,Veh_Mean_Speed_fps_z,192,10000,-79.78351545056692,-79.05717200258916,1.4526868959555372,0.11404865310635212,169.56703090113385,170.1143440051783,True,True

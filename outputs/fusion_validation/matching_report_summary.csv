@@ -1,5 +1,0 @@
-site,object_class,report_records,matched_pair_records,bosch_only_records,flir_only_records,unclear_records,reported_match_error_median_ft,reported_match_error_p95_ft
-Site 1,Pedestrian,1503,696,428,379,0,2.285,7.1425
-Site 1,Vehicle,3811,1136,1097,1578,0,5.48,16.3675
-Site 2,Pedestrian,235,150,67,18,0,2.41,5.138499999999999
-Site 2,Vehicle,7382,4819,1841,722,0,6.49,11.400999999999994

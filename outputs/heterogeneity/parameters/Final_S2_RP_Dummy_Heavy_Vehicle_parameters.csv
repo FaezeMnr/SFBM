@@ -1,7 +1,0 @@
-Name,Value,at_lower_bound,at_upper_bound
-ASC_YIELD,-1.2685161377117733,False,False
-B_Dummy_Midday,0.17803684003285244,False,False
-B_Opposing_Traffic_Presence,0.18351595698787448,False,False
-B_Dummy_Heavy_Vehicle,-0.8911340504752333,False,False
-B_Veh_Mean_Speed_fps_z,-2.0770076807075286,False,False
-SD_Dummy_Heavy_Vehicle,0.0,True,False
