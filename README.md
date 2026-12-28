@@ -1,54 +1,54 @@
-# Multi-sensor trajectory fusion and behavioral modeling
+# Multi-Sensor Trajectory Fusion and Behavioral Modeling for Pedestrian Safety
 
-This repository contains the final, curated workflow used to combine Bosch
-visible-camera and FLIR thermal-camera trajectories at two pedestrian sites,
-extract pedestrian–vehicle interactions and surrogate safety measures, and fit
-site-specific and cross-site behavioral models.
+This project develops a multi-sensor framework for automated pedestrian safety assessment at unsignalized midblock crosswalks. It integrates Bosch RGB and FLIR thermal camera data, computer vision, trajectory fusion, surrogate safety analysis, and discrete choice modeling to examine pedestrian–vehicle interactions at two study sites in Maryland.
 
-The repository was rebuilt from the final working scripts in the research
-workspace. Earlier experiments, duplicate versions, raw videos, neural-network
-weights, and hundreds of gigabytes of regenerable outputs are intentionally not
-included. The original workspace remains unchanged.
+## Trajectory Fusion Results
 
-## Workflow
+<p align="center">
+  <img src="assets/figure-24.webp" alt="Bosch RGB, FLIR thermal, and Kalman-fused road-user trajectories in bird's-eye view and cumulative distance over time" width="900">
+</p>
 
-```mermaid
-flowchart LR
-    A[Videos] --> B[YOLO + ByteTrack]
-    B --> C[Homography + kinematics]
-    C --> D[Cross-camera matching]
-    D --> E[Kalman sensor fusion]
-    E --> F[Interaction extraction]
-    F --> G[Safety and behavior metrics]
-    G --> H[Two-site modeling dataset]
-    H --> I[Behavioral choice models]
-    I --> J[Beta heterogeneity screen]
-    E --> K[Fusion validation]
-```
+*Example of cross-sensor trajectory fusion: spatial trajectories (left) and cumulative distance over time (right) from Bosch RGB, FLIR thermal, and Kalman-fused observations.*
 
-See [the detailed pipeline](docs/PIPELINE.md) and
-[modeling data dictionary](docs/DATA_DICTIONARY.md).
+## Methodology
 
-## Repository structure
+The framework transforms video observations into event-level data for behavioral and safety analysis, with cross-camera trajectory matching, human verification, and sensor-fusion validation.
+
+<p align="center">
+  <img src="assets/figure-13.webp" alt="Four-stage multi-sensor framework from RGB and thermal videos to trajectory fusion, interaction extraction, and behavioral modeling" width="800">
+</p>
+
+*Research framework: detection and spatial transformation, cross-sensor trajectory fusion, interaction extraction, and metric generation and modeling.*
+
+## Technologies and Methods
+
+| Area | Tools and methods |
+| --- | --- |
+| Programming and data analysis | Python, pandas, NumPy, SciPy |
+| Computer vision | YOLO, ByteTrack, vehicle and pedestrian tracking |
+| Spatial analysis | Homography, bird's-eye-view projection, trajectory kinematics |
+| Multi-sensor fusion | Cross-camera trajectory matching, Kalman filtering |
+| Safety analysis | Pedestrian–vehicle interaction extraction, surrogate safety measures |
+| Statistical modeling | Discrete choice models, likelihood-ratio tests, random coefficients, Gauss–Hermite quadrature |
+
+## Repository Structure
 
 ```text
 .
-├── config/                 # Frozen model settings and homography matrices
+├── assets/                 # Research figures
+├── config/                 # Model settings and homography matrices
 ├── data/
-│   ├── processed/          # Final two-site modeling dataset
-│   └── derived/            # Frozen heterogeneity-analysis cohort
+│   ├── processed/          # Two-site modeling dataset
+│   └── derived/            # Heterogeneity-analysis cohort
 ├── docs/                   # Pipeline and variable documentation
-├── outputs/
-│   ├── behavioral_models/  # Final choice-model tables and summaries
-│   ├── fusion_validation/  # Agreement, coverage, and smoothness validation
-│   └── heterogeneity/      # Random-beta screening results
-├── src/                    # Ordered analysis stages
-└── tests/                  # Fast repository/data integrity checks
+├── outputs/                # Model results and fusion validation
+├── src/                    # Analysis pipeline
+└── tests/                  # Data and repository integrity checks
 ```
 
-## Quick start: reproduce the final analyses
+## Quick Start
 
-Python 3.10 or newer is recommended.
+Python 3.10 or newer is recommended. From the repository root, create an environment and install the dependencies:
 
 ```bash
 python -m venv .venv
@@ -57,67 +57,52 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-The final modeling data are included, so the two principal analyses can be run
-without the raw videos:
+The included modeling datasets allow the final behavioral and heterogeneity analyses to be reproduced without raw videos:
 
 ```bash
 python -m src.modeling.fit_final_behavioral_models
 python -m src.modeling.screen_beta_heterogeneity
 ```
 
-The second command reproduces the independent fixed yielding models, evaluates
-eight prespecified normal random-coefficient candidates with 200-node
-Gauss–Hermite quadrature, applies boundary-adjusted likelihood-ratio tests and
-Benjamini–Hochberg correction, and repeats the screen at 300 nodes.
-
-Run the lightweight integrity checks with:
+Run the integrity checks:
 
 ```bash
 python -m pip install pytest
 pytest -q
 ```
 
-## Run the full video-to-model pipeline
+## Selected Results
 
-Raw videos, camera/BEV images, and YOLO weights are not committed. Copy
-`.env.example` to `.env` as a reference and export the relevant variables in
-your shell. The expected data layout is documented in [data/README.md](data/README.md).
+- The final event-level dataset contains 37 variables. The independent-yielding analysis includes 453 observations: 261 from Site 1 and 192 from Site 2.
+- At Site 2, higher vehicle approach speed was associated with a lower likelihood of driver yielding.
+- The joint relative-scale Model 3m fit significantly better than the more restricted Model 4 (likelihood-ratio test: p = 0.000125).
+- None of the eight prespecified random-coefficient candidates showed statistical support at the 5% level; the screening decisions were stable at 300 quadrature nodes.
+- Fusion validation evaluates internal consistency between the two sensors rather than absolute positional accuracy.
 
-### 1. Detect and track objects
+For an additional view of the safety analysis, see the [empirical and fitted surrogate safety measure distributions](assets/figure-18.webp), comparing spatial gap, temporal gap, RTTC, and PET across both study sites.
 
-The tracking module is parameterized by site and sensor. Repeat it for each
-available camera stream.
+## Documentation
 
-```bash
-SFBM_SITE=site1 SFBM_SENSOR=bosch python -m src.tracking.track_videos
-SFBM_SITE=site1 SFBM_SENSOR=flir  python -m src.tracking.track_videos
-SFBM_SITE=site2 SFBM_SENSOR=bosch python -m src.tracking.track_videos
-SFBM_SITE=site2 SFBM_SENSOR=flir  python -m src.tracking.track_videos
-```
+- [Detailed analysis pipeline](docs/PIPELINE.md)
+- [Modeling data dictionary](docs/DATA_DICTIONARY.md)
+- [Data requirements](data/README.md)
+- [Sensor fusion validation report](outputs/fusion_validation/VALIDATION_REPORT.md)
 
-### 2. Recreate or audit the homographies
+## Data Availability
 
-The committed matrices are the frozen matrices used in the study. Each script
-also preserves its calibration correspondences and study ROI.
+Raw videos, camera and BEV images, model weights, and large intermediate outputs are not included. Reproducing the full video-to-model pipeline requires the original input data and the configuration described in the documentation. Data sharing is subject to applicable study permissions. Confirm data-use and IRB requirements before public release.
 
-```bash
-python -m src.calibration.calibrate_site1_bosch
-python -m src.calibration.calibrate_site1_flir
-python -m src.calibration.calibrate_site2_bosch
-python -m src.calibration.calibrate_site2_flir
-```
+## Citation and License
 
-### 3. Add BEV kinematics
+The associated manuscript citation and license can be added once finalized. No license is currently asserted.
 
-```bash
-SFBM_SITE=site1 python -m src.kinematics.add_kinematics_bosch
-SFBM_SITE=site1 python -m src.kinematics.add_kinematics_flir
-SFBM_SITE=site2 python -m src.kinematics.add_kinematics_bosch
-SFBM_SITE=site2 python -m src.kinematics.add_kinematics_flir
-```
+## Author
 
-### 4. Match and review cross-camera trajectories
+**Faeze Momeni Rad**  
+Ph.D. Candidate in Transportation Engineering  
+University of Maryland, College Park
 
+<<<<<<< HEAD
 ```bash
 python -m src.matching.match_site1
 python -m src.matching.match_site2
@@ -162,3 +147,6 @@ python -m src.validation.validate_sensor_fusion
 - Fusion validation is intentionally described as internal cross-sensor
   consistency, not absolute positional accuracy. Full estimates and caveats are
   in [the validation report](outputs/fusion_validation/VALIDATION_REPORT.md).
+=======
+[Email](mailto:faeze@umd.edu) · [Google Scholar](https://scholar.google.com/citations?user=-eB0y_AAAAAJ&hl=en) · [GitHub](https://github.com/FaezeMnr) · [LinkedIn](https://www.linkedin.com/in/faeze-rad-b544a6190/)
+>>>>>>> 4121c85 (Update README with research figures and results)
