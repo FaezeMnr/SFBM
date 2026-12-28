@@ -1,0 +1,22 @@
+Model: Binary_Yield_Alone_Independent_Site2
+N = 192
+Parameters = 5
+Significant at 5% = 2 / 5
+Log-likelihood = -79.783516
+AIC = 169.567031
+BIC = 185.854508
+
+Optimization:
+Converged = True
+  Relative gradient: 5.901035369255016e-06
+  Cause of termination: Relative gradient = 5.9e-06 <= 6.1e-06
+  Number of function evaluations: 110
+  Number of gradient evaluations: 74
+  Number of hessian evaluations: 37
+  Number of iterations: 36
+  Optimization time: 0:00:00.421629
+
+Two-alt yield choice counts:
+Y_BIN
+1    154
+2     38

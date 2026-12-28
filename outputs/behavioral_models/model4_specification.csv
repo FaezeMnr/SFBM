@@ -1,0 +1,13 @@
+variable,Model4_Site1,Model4_Site2
+Vehicle mean speed (pooled z),shared anchor,shared anchor
+Starting position,Site 1,excluded
+Pedestrian crossing speed,Site 1,excluded
+Pedestrian group,Site 1,excluded
+Pedestrian wait time,Site 1,excluded
+Morning peak,Site 1,excluded
+Midday,Site 1,excluded
+PM peak,excluded,Site 2
+Opposing traffic,Site 1,excluded
+Heavy vehicle,Site 1,excluded
+Vehicle hard-stop time,excluded,Site 2
+Vehicle stopped at stop line,excluded,Site 2

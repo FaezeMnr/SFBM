@@ -1,0 +1,2 @@
+unrestricted_model,restricted_model,LR_statistic,degrees_of_freedom,p_value,null_hypothesis
+Model3m_Joint_OneAnchor_Separate,Model4_Final_OneAnchor_SiteSpecific,29.342095135220575,7,0.00012530971954991663,Model 4 site-only exclusions are jointly valid

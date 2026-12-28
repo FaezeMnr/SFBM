@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Secrets and local configuration
+.env
+config/paths.local.*
+
+# Large/private data
+data/
+*.mp4
+*.mov
+*.avi
+*.pt
+
+# Regenerable scratch artifacts
+outputs/calibration/*.pdf
+outputs/scratch/

@@ -1,0 +1,46 @@
+{
+  "analysis_spec": {
+    "analysis_name": "final_independent_yield_models_beta_heterogeneity",
+    "outcome": "Veh_Did_Yield_To_Ped (0 = no yield, 1 = yield)",
+    "site_1_expected": 261,
+    "site_2_expected": 192,
+    "predictors": [
+      "Dummy_Midday",
+      "Opposing_Traffic_Presence",
+      "Dummy_Heavy_Vehicle",
+      "Veh_Mean_Speed_fps_z"
+    ],
+    "mixing_distribution": "normal",
+    "coefficient_strategy": "one slope random at a time within each independent site model",
+    "quadrature_nodes": 200,
+    "validation_quadrature_nodes": 300,
+    "sigma_starting_values": [
+      0.0,
+      0.1,
+      0.5,
+      1.0,
+      2.0,
+      5.0,
+      10.0
+    ],
+    "sigma_upper_bound": 20.0,
+    "primary_inference": "50:50 boundary-mixture likelihood-ratio p-value with Benjamini-Hochberg FDR across eight prespecified screens",
+    "follow_up_rule": "only supported and identified random coefficients proceed to alternative mixing distributions and a combined model"
+  },
+  "source_sha256": "b68c01bde3ed61686baad745844823d7fb099888e3212528f1e552774dd4aaa2",
+  "reference_file_hashes": {
+    "outputs/reference_models/Binary_Yield_Alone_Independent_Site1_parameters.csv": "ffbacb8fde6e098b85ffc667627a505d11790dfde2b2ece5d06b2868a3dfa1b0",
+    "outputs/reference_models/Binary_Yield_Alone_Independent_Site1_fit_summary.txt": "7ff4c42cd53d0ce607331c90f27ef6b5909e6f9ceb18003cd17e49c2fb9513e9",
+    "outputs/reference_models/Binary_Yield_Alone_Independent_Site2_parameters.csv": "30bfa73a62e4b69beaeabf4f72331bdc2b0c60cef0e551b7ac9d9350978ce2be",
+    "outputs/reference_models/Binary_Yield_Alone_Independent_Site2_fit_summary.txt": "82c445289ebe714446469c51f2e31191cdfb5cadcad6d130a4e679b7ebc5ff22"
+  },
+  "script_sha256": "afbe1188cc26f56a004f64249ebdb9601c0adbf7322c50ca876fbb988db76fa6",
+  "fixed_models_reproduced": 2,
+  "models_screened": 8,
+  "models_converged": 8,
+  "validation_models_converged": 8,
+  "inferentially_stable_models": 8,
+  "sigma_upper_bound_models": 0,
+  "supported_raw_at_5pct": 0,
+  "supported_BH_FDR_at_5pct": 0
+}
