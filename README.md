@@ -37,11 +37,8 @@ The framework transforms video observations into event-level data for behavioral
 .
 ├── assets/                 # Research figures
 ├── config/                 # Model settings and homography matrices
-├── data/
-│   ├── processed/          # Two-site modeling dataset
-│   └── derived/            # Heterogeneity-analysis cohort
+├── data/                   # Modeling datasets (when available)
 ├── docs/                   # Pipeline and variable documentation
-├── outputs/                # Model results and fusion validation
 ├── src/                    # Analysis pipeline
 └── tests/                  # Data and repository integrity checks
 ```
@@ -57,33 +54,20 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-The included modeling datasets allow the final behavioral and heterogeneity analyses to be reproduced without raw videos:
-
-```bash
-python -m src.modeling.fit_final_behavioral_models
-python -m src.modeling.screen_beta_heterogeneity
-```
-
-Run the integrity checks:
-
-```bash
-python -m pip install pytest
-pytest -q
-```
-
 ## Selected Results
 
-- The final event-level dataset contains 37 variables. The independent-yielding analysis includes 453 observations: 261 from Site 1 and 192 from Site 2.
-- At Site 2, higher vehicle approach speed was associated with a lower likelihood of driver yielding.
-- The joint relative-scale Model 3m fit significantly better than the more restricted Model 4 (likelihood-ratio test: p = 0.000125).
-- None of the eight prespecified random-coefficient candidates showed statistical support at the 5% level; the screening decisions were stable at 300 quadrature nodes.
-- Fusion validation evaluates internal consistency between the two sensors rather than absolute positional accuracy.
-
-For an additional view of the safety analysis, see the [empirical and fitted surrogate safety measure distributions](assets/figure-18.webp), comparing spatial gap, temporal gap, RTTC, and PET across both study sites.
+- Analyzed 453 pedestrian–vehicle interactions in the independent
+  yielding analysis across two unsignalized midblock crosswalks.
+- Identified site-specific differences in pedestrian and driver behavior.
+- Found a negative association between vehicle approach speed
+  and driver yielding at Site 2.
+- Evaluated cross-site behavioral differences through joint
+  relative-scale discrete choice modeling.
+- Assessed cross-sensor trajectory consistency using positional
+  agreement, trajectory coverage, and smoothness.
 
 ## Documentation
 
 - [Detailed analysis pipeline](docs/PIPELINE.md)
 - [Modeling data dictionary](docs/DATA_DICTIONARY.md)
 - [Data requirements](data/README.md)
-- [Sensor fusion validation report](outputs/fusion_validation/VALIDATION_REPORT.md)
