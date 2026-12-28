@@ -8,7 +8,6 @@ The script distinguishes internal consistency from absolute accuracy. It uses:
 4. kinematic smoothness of raw and fused trajectories; and
 5. descriptive counts from the final matching reports.
 
-It does not modify the fusion outputs or the manuscript.
 """
 
 from __future__ import annotations
