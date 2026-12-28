@@ -1,15 +1,4 @@
 #!/usr/bin/env python3
-"""Clean Biogeme example for the final-model heterogeneity analysis.
-
-The default example estimates the strongest candidate from the completed
-screen: the mean-vehicle-speed coefficient at Site 2. Change SITE and
-RANDOM_COLUMN below to demonstrate another site or coefficient.
-
-This file is deliberately explicit for methodological review. The production
-eight-model screen uses deterministic Gauss-Hermite integration in
-``run_final_model_heterogeneity.py`` because variance components at zero can be
-numerically difficult for a simulated-likelihood optimizer.
-"""
 
 from __future__ import annotations
 
