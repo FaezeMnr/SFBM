@@ -70,4 +70,3 @@ python -m pip install -r requirements.txt
 
 - [Detailed analysis pipeline](docs/PIPELINE.md)
 - [Modeling data dictionary](docs/DATA_DICTIONARY.md)
-- [Data requirements](data/README.md)
