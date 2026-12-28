@@ -43,7 +43,7 @@ The framework transforms video observations into event-level data for behavioral
 └── tests/                  # Data and repository integrity checks
 ```
 
-## Quick Start
+## Installation
 
 Python 3.10 or newer is recommended. From the repository root, create an environment and install the dependencies:
 
