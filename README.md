@@ -162,15 +162,3 @@ python -m src.validation.validate_sensor_fusion
 - Fusion validation is intentionally described as internal cross-sensor
   consistency, not absolute positional accuracy. Full estimates and caveats are
   in [the validation report](outputs/fusion_validation/VALIDATION_REPORT.md).
-
-## Data and privacy
-
-Do not commit raw videos or other restricted data. The `.gitignore` excludes
-videos, model weights, external data, and per-frame intermediates. Before making
-the repository public, confirm that the included event-level dataset and result
-files comply with the study's data-use and IRB requirements.
-
-## Citation and license
-
-Add the associated paper citation and choose a license before public release.
-No license is asserted by this draft repository.
