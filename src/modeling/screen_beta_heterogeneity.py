@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproduce final site models and screen their slopes for heterogeneity."""
+
 
 from __future__ import annotations
 
