@@ -19,6 +19,7 @@ config/paths.local.*
 
 # Large/private data
 data/
+outputs/
 *.mp4
 *.mov
 *.avi
