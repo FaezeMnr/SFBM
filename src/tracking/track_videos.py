@@ -90,7 +90,7 @@ def process_video_batch():
                     prev_x[continuous_id] = curr_x
                     direction = locked_direction.get(continuous_id, "Stationary")
 
-                    # SSM Point selection based on your specific rules
+                    # SSM Point selection rules
                     if v_type == 'Pedestrian':
                         ssm_x, ssm_y = int(curr_x), int(y2)
                     elif v_type in ['Car', 'Motorcycle']:
