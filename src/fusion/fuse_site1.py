@@ -192,7 +192,7 @@ def bev_to_image(x_meter, y_meter, H, mpp=0.075):
     if abs(w) < 1e-9: return np.nan, np.nan
     return point_img[0, 0] / w, point_img[1, 0] / w
 
-# --- 3. PUBLICATION-READY PLOTTING FUNCTION ---
+# --- 3. PLOTTING FUNCTION ---
 def plot_trajectories(df, filename, output_folder, bev_img=None, obj_type=""):
     plt.rcParams.update({'font.size': 12, 'font.family': 'serif', 'axes.labelsize': 14, 'axes.titlesize': 15, 'legend.fontsize': 11})
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(20, 8))
