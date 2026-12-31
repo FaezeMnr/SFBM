@@ -248,11 +248,6 @@ def plot_trajectories(df, filename, output_folder, bev_img=None, obj_type=""):
 
 # --- HELPER: PROCESS A SINGLE DATAFRAME THROUGH THE PIPELINE ---
 def process_fusion_pipeline(df, base_filename, obj_type, h_matrix_bosch, h_matrix_flir, bev_img):
-
-    # --- ADD THIS FIX HERE ---
-    # --- FIX: ENSURE 'Time_abs' EXISTS WITH CAMERA-SPECIFIC FPS ---
-    # --- FIX: ENSURE 'Time_abs' EXISTS WITH CAMERA-SPECIFIC FPS ---
-    # Update this line to check for all NaNs:
     if 'Time_abs' not in df.columns or df['Time_abs'].isna().all():
         if 'Time' in df.columns:
             df['Time_abs'] = df['Time']
